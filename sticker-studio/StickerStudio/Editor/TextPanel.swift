@@ -93,7 +93,8 @@ private struct TextLayerEditor: View {
             }
             Toggle("Sombra", isOn: $layer.hasShadow)
 
-            AnimationControls(animation: $layer.animation, kinds: AnimationKind.allCases)
+            // `$layer.animation` sería el método `Binding.animation(_:)` de SwiftUI.
+            AnimationControls(animation: $layer[dynamicMember: \.animation], kinds: AnimationKind.allCases)
 
             VStack(alignment: .leading, spacing: 6) {
                 Text("Cuándo se ve").font(.subheadline)
