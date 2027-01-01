@@ -43,20 +43,6 @@ jobs:
       - name: Extraer capturas
         if: always()
         run: xcrun xcresulttool export attachments --path build/result.xcresult --output-path build/capturas || true
-      - name: Capturas en el registro
-        if: always()
-        run: |
-          python3 - <<'PY'
-          import base64, json, pathlib, subprocess
-          root = pathlib.Path("build/capturas")
-          for test in json.loads((root / "manifest.json").read_text()):
-              for item in test["attachments"]:
-                  name = item["suggestedHumanReadableName"].split("_")[0]
-                  subprocess.run(["sips", "-Z", "1000", "-s", "format", "jpeg", "-s", "formatOptions", "55", str(root / item["exportedFileName"]), "--out", "build/shot.jpg"], check=True, capture_output=True)
-                  data = base64.b64encode(pathlib.Path("build/shot.jpg").read_bytes()).decode()
-                  for i in range(0, len(data), 4000):
-                      print(f"SHOT {name} {data[i:i + 4000]}")
-          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
