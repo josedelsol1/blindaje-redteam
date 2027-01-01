@@ -7,7 +7,10 @@ struct BackgroundPanel: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 8) {
-                OptionChips(options: BackgroundMode.allCases, selection: $model.document.background.mode, label: \.label, symbol: \.symbol)
+                Picker("Fondo", selection: $model.document.background.mode) {
+                    ForEach(BackgroundMode.allCases, id: \.self) { Text($0.label) }
+                }
+                .pickerStyle(.segmented)
                 Text(model.document.background.mode.help).font(.footnote).foregroundStyle(.secondary)
             }
 

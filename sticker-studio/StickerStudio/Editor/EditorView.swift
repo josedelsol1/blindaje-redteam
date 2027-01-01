@@ -36,7 +36,6 @@ struct EditorView: View {
                 .frame(maxWidth: 600)
                 toolBar
             }
-            .navigationTitle(model.isNew ? "Nuevo sticker" : "Editar sticker")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

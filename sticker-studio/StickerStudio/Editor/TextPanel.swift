@@ -52,10 +52,12 @@ struct TextPanel: View {
 
     private var layerMenu: some View {
         HStack(spacing: 8) {
-            Menu("Más", systemImage: "ellipsis") {
+            Menu {
                 Button("Duplicar", systemImage: "plus.square.on.square") { model.duplicateSelectedText() }
                 Button("Traer al frente", systemImage: "square.3.layers.3d.top.filled") { model.bringSelectedTextToFront() }
                 Button("Ver todas las capas", systemImage: "list.bullet") { model.selectedText = nil }
+            } label: {
+                Label("Más", systemImage: "ellipsis").frame(height: 22)
             }
             Button("Eliminar", systemImage: "trash", role: .destructive) { model.deleteSelectedText() }
         }

@@ -29,11 +29,10 @@ struct PackView: View {
                 }
                 if pack.stickers.count < WhatsAppLimits.stickersPerPack.upperBound {
                     NewStickerMenu { editor = EditorModel(source: $0) } label: {
-                        Image(systemName: "plus")
-                            .font(.title)
-                            .frame(maxWidth: .infinity)
+                        RoundedRectangle(cornerRadius: 16)
+                            .fill(Color(.tertiarySystemFill))
                             .aspectRatio(1, contentMode: .fit)
-                            .background(Color(.tertiarySystemFill), in: .rect(cornerRadius: 16))
+                            .overlay { Image(systemName: "plus").font(.title) }
                             .accessibilityLabel("Agregar sticker")
                     }
                 }

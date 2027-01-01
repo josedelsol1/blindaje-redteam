@@ -44,15 +44,6 @@ extension BackgroundMode {
         }
     }
 
-    var symbol: String {
-        switch self {
-        case .keep: return "photo"
-        case .subject: return "pawprint"
-        case .person: return "person.fill"
-        case .color: return "eyedropper"
-        }
-    }
-
     var help: String {
         switch self {
         case .keep: return "Conserva el fondo del original."
