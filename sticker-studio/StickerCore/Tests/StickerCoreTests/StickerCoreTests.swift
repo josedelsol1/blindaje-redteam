@@ -112,8 +112,8 @@ final class MaskTests: XCTestCase {
         let shrunk = mask.shrunk(by: 2)
         XCTAssertEqual(shrunk.pixels[9], 0)
         XCTAssertLessThan(shrunk.pixels[10], 128)
-        XCTAssertEqual(shrunk.pixels[13], 254, accuracy: 1)
-        XCTAssertEqual(shrunk.pixels[19], 254, accuracy: 1)
+        XCTAssertEqual(shrunk.pixels[13], 255)
+        XCTAssertEqual(shrunk.pixels[19], 255)
     }
 
     func testChromaKey() {

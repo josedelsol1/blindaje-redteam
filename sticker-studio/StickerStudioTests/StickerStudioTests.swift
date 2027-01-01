@@ -155,6 +155,9 @@ final class StickerStudioTests: XCTestCase {
         document.outline.isEnabled = true
         document.texts = [TextLayer(text: "¡Hola!")]
         let model = EditorModel(source: source, document: document)
+        // Al cerrar la ventana de cada captura el editor cancela lo que esté procesando.
+        for _ in 0..<600 where model.clip == nil { try await Task.sleep(for: .milliseconds(100)) }
+        XCTAssertNotNil(model.clip)
         let editor = EditorView(model: model, preferredPack: nil) { _ in }.environment(library)
         for (tool, name) in [(EditorModel.Tool.clip, "clip"), (.background, "fondo"), (.text, "texto"), (.style, "estilo")] {
             model.tool = tool

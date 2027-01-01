@@ -50,7 +50,7 @@ public struct Mask: Equatable, Sendable {
         var out = self
         for i in out.pixels.indices {
             // El borde original queda en ~0.5 tras el desenfoque; se parte desde ahí.
-            let value = (Int(blurred.pixels[i]) - 128) * 2
+            let value = (Int(blurred.pixels[i]) - 128) * 255 / 127
             out.pixels[i] = min(pixels[i], UInt8(clamping: value))
         }
         return out
